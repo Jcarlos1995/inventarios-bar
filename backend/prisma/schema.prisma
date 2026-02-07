@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(VENTAS)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sales         Sale[]
+  inventoryLogs InventoryLog[]
+}
+
+enum Role {
+  ADMIN          // Usuario administrador: solo registro de usuarios
+  MANAGER        // Gerente: gestión (productos, inventario, proveedores, reportes)
+  ALMACENERO     // Almacenero: solo inventario
+  VENTAS         // Ventas: solo ventas de productos
+  MANTENIMIENTO  // Mantenimiento: acceso total al sistema
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  products    Product[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  sku         String?  @unique
+  barcode     String?  @unique
+  description String?
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  unit        String   @default("UNIT") // UNIT, LITER, ML, BOTTLE, CASE
+  costPrice   Decimal  @db.Decimal(10, 2)
+  salePrice   Decimal  @db.Decimal(10, 2)
+  minStock    Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  inventory   Inventory?
+  saleItems   SaleItem[]
+  inventoryLogs InventoryLog[]
+}
+
+model Inventory {
+  id         String   @id @default(cuid())
+  productId  String   @unique
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity   Int      @default(0)
+  updatedAt  DateTime @updatedAt
+}
+
+enum MovementType {
+  IN
+  OUT
+  ADJUSTMENT
+  SALE
+  WASTE
+}
+
+model InventoryLog {
+  id          String       @id @default(cuid())
+  productId   String
+  product     Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?        @relation(fields: [userId], references: [id])
+  type        MovementType
+  quantity    Int
+  previousQty Int
+  newQty      Int
+  reason      String?
+  saleId      String?
+  sale        Sale?        @relation(fields: [saleId], references: [id])
+  createdAt   DateTime     @default(now())
+}
+
+model Supplier {
+  id        String   @id @default(cuid())
+  name      String
+  contact   String?
+  email     String?
+  phone     String?
+  address   String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Sale {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  total       Decimal   @db.Decimal(10, 2)
+  discount    Decimal   @default(0) @db.Decimal(10, 2)
+  paymentType String?   // CASH, CARD, TRANSFER, MIXED
+  notes       String?
+  createdAt   DateTime  @default(now())
+
+  items       SaleItem[]
+  inventoryLogs InventoryLog[]
+}
+
+model SaleItem {
+  id        String   @id @default(cuid())
+  saleId    String
+  sale      Sale     @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  quantity  Int
+  unitPrice Decimal  @db.Decimal(10, 2)
+  subtotal  Decimal  @db.Decimal(10, 2)
+}
