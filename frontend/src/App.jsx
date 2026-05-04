@@ -19,6 +19,7 @@ import { SalesPage } from './pages/sales/SalesPage';
 import { SuppliersPage } from './pages/suppliers/SuppliersPage';
 import { UsersPage } from './pages/users/UsersPage';
 import { ReportsPage } from './pages/reports/ReportsPage';
+import { DesignSkillsPage } from './pages/design/DesignSkillsPage';
 
 function PrivateRoute({ children }) {
   const isAuthenticated = useIsAuthenticated();
@@ -46,6 +47,7 @@ function App() {
         <Route path="/suppliers" element={<RoleRoute path="/suppliers"><SuppliersPage /></RoleRoute>} />
         <Route path="/users" element={<RoleRoute path="/users"><UsersPage /></RoleRoute>} />
         <Route path="/reports" element={<RoleRoute path="/reports"><ReportsPage /></RoleRoute>} />
+        <Route path="/design-skills" element={<RoleRoute path="/design-skills"><DesignSkillsPage /></RoleRoute>} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

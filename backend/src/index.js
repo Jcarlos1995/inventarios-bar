@@ -10,6 +10,7 @@ import { categoryRoutes } from './routes/category.routes.js';
 import { supplierRoutes } from './routes/supplier.routes.js';
 import { saleRoutes } from './routes/sale.routes.js';
 import { reportRoutes } from './routes/report.routes.js';
+import { designSkillsRoutes } from './routes/design-skills.routes.js';
 import { errorHandler } from './middlewares/error.middleware.js';
 
 dotenv.config();
@@ -30,6 +31,7 @@ app.use('/api/inventory', inventoryRoutes);
 app.use('/api/suppliers', supplierRoutes);
 app.use('/api/sales', saleRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/design-skills', designSkillsRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'API de inventarios bar' });

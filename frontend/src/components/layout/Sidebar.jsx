@@ -10,6 +10,7 @@ const navItems = [
   { to: '/sales', label: 'Ventas', icon: '💰', roles: ['MANAGER', 'VENTAS', 'MANTENIMIENTO'] },
   { to: '/suppliers', label: 'Proveedores', icon: '🚚', roles: ['MANAGER', 'MANTENIMIENTO'] },
   { to: '/reports', label: 'Reportes', icon: '📈', roles: ['MANAGER', 'MANTENIMIENTO'] },
+  { to: '/design-skills', label: 'Diseño Interior', icon: '🏡' },
 ];
 
 export function Sidebar() {

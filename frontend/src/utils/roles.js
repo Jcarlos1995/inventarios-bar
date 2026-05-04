@@ -20,11 +20,11 @@ export const ROLE_LABELS = {
 
 /** Menús y rutas visibles por rol. MANTENIMIENTO tiene acceso a todo */
 export const ROUTES_BY_ROLE = {
-  ADMIN: ['/', '/users'],
-  MANAGER: ['/', '/products', '/inventory', '/suppliers', '/reports'],
-  ALMACENERO: ['/', '/inventory'],
-  VENTAS: ['/', '/sales'],
-  MANTENIMIENTO: ['/', '/users', '/products', '/inventory', '/sales', '/suppliers', '/reports'],
+  ADMIN: ['/', '/users', '/design-skills'],
+  MANAGER: ['/', '/products', '/inventory', '/suppliers', '/reports', '/design-skills'],
+  ALMACENERO: ['/', '/inventory', '/design-skills'],
+  VENTAS: ['/', '/sales', '/design-skills'],
+  MANTENIMIENTO: ['/', '/users', '/products', '/inventory', '/sales', '/suppliers', '/reports', '/design-skills'],
 };
 
 export const canAccess = (userRole, path) => {
